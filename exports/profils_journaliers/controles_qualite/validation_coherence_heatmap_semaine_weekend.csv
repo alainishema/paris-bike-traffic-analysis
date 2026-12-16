@@ -1,0 +1,5 @@
+﻿type_jour,indicateur,valeur_heatmap,valeur_reference,ecart_absolu,conforme,statut
+Semaine,part_trafic_pct,78.51928997826131,78.51928997826131,0.0,True,Validé
+Semaine,ecart_calendaire_pts,6.571238030209363,6.571238030209358,5.329070518200751e-15,True,Validé
+Week-end,part_trafic_pct,21.480710021738687,21.480710021738687,0.0,True,Validé
+Week-end,ecart_calendaire_pts,-6.57123803020936,-6.571238030209361,1.7763568394002505e-15,True,Validé

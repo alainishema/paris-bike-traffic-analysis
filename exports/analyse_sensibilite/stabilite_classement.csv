@@ -1,0 +1,17 @@
+﻿perimetre,scenario,indicateur,nombre_saisons_reference,nombre_saisons_comparees,correlation_spearman,comparaison_complete
+Toutes les périodes,Sans filtrage,moyenne_quotidienne,5,5,0.9999999999999999,True
+Toutes les périodes,Sans filtrage,mediane_quotidienne,5,5,0.9999999999999999,True
+Toutes les périodes,95 %,moyenne_quotidienne,5,5,0.9999999999999999,True
+Toutes les périodes,95 %,mediane_quotidienne,5,5,0.9999999999999999,True
+Toutes les périodes,98 %,moyenne_quotidienne,5,5,0.9999999999999999,True
+Toutes les périodes,98 %,mediane_quotidienne,5,5,0.9999999999999999,True
+Toutes les périodes,100 %,moyenne_quotidienne,5,3,1.0,False
+Toutes les périodes,100 %,mediane_quotidienne,5,3,1.0,False
+Saisons complètes,Sans filtrage,moyenne_quotidienne,3,3,1.0,True
+Saisons complètes,Sans filtrage,mediane_quotidienne,3,3,1.0,True
+Saisons complètes,95 %,moyenne_quotidienne,3,3,1.0,True
+Saisons complètes,95 %,mediane_quotidienne,3,3,1.0,True
+Saisons complètes,98 %,moyenne_quotidienne,3,3,1.0,True
+Saisons complètes,98 %,mediane_quotidienne,3,3,1.0,True
+Saisons complètes,100 %,moyenne_quotidienne,3,2,0.9999999999999999,False
+Saisons complètes,100 %,mediane_quotidienne,3,2,0.9999999999999999,False

@@ -1,0 +1,2 @@
+﻿nombre_domaines_numeriques,nombre_sources_perimetre,nombre_comparaisons_numeriques,nombre_valeurs_numeriques_controlees,nombre_controles_perimetre,nombre_controles_seuils,nombre_controles_total,nombre_controles_conformes,nombre_controles_non_conformes,taux_conformite_pct,ecart_absolu_maximal,statut_global
+8,4,72,397,8,2,82,82,0,100.0,5.329070518200751e-15,Validé

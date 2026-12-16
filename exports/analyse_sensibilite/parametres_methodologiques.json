@@ -1,0 +1,161 @@
+{
+    "projet": "Analyse de la fréquentation cycliste à Paris",
+    "analyse": "Analyse de sensibilité aux seuils de couverture",
+    "reference": {
+        "scenario": "Sans filtrage",
+        "nombre_jours": 387
+    },
+    "scenarios": {
+        "ordre": [
+            "Sans filtrage",
+            "95 %",
+            "98 %",
+            "100 %"
+        ],
+        "seuils_couverture_pct": {
+            "Sans filtrage": null,
+            "95 %": 95,
+            "98 %": 98,
+            "100 %": 100
+        }
+    },
+    "indicateurs_statistiques": [
+        "moyenne_quotidienne",
+        "mediane_quotidienne"
+    ],
+    "perimetres_analyse": [
+        "Toutes les périodes",
+        "Saisons complètes"
+    ],
+    "stabilite_classement": {
+        "methode": "Correlation de Spearman",
+        "scenario_reference": "Sans filtrage"
+    },
+    "evaluation_multicritere": {
+        "criteres": [
+            "critere_couverture",
+            "critere_retention",
+            "critere_ecart",
+            "critere_stabilite",
+            "critere_perimetre"
+        ],
+        "nombre_criteres": 5,
+        "regles_decisionnelles": {
+            "critere_couverture": {
+                "indicateur": "seuil_couverture",
+                "operateur": ">=",
+                "seuil": 0.95,
+                "unite": "proportion"
+            },
+            "critere_retention": {
+                "indicateur": "taux_retention_pct",
+                "operateur": ">=",
+                "seuil": 95.0,
+                "unite": "pourcentage"
+            },
+            "critere_ecart": {
+                "indicateur": "ecart_max_moyenne_pct",
+                "operateur": "<=",
+                "seuil": 1.0,
+                "unite": "pourcentage"
+            },
+            "critere_stabilite": {
+                "indicateurs": [
+                    "spearman_moyenne",
+                    "spearman_mediane"
+                ],
+                "operateur": ">=",
+                "seuil": 0.95,
+                "condition": "Les deux indicateurs doivent satisfaire le seuil."
+            },
+            "critere_perimetre": {
+                "indicateur": "perimetre_integral",
+                "valeur_attendue": true
+            }
+        },
+        "regle_admissibilite": {
+            "methode": "Satisfaction simultanée des critères",
+            "operateur_logique": "AND",
+            "nombre_criteres_requis": 5
+        },
+        "resultats_decisionnels": {
+            "nombre_criteres": 5,
+            "scenarios_admissibles": [
+                "95 %"
+            ],
+            "resultats_par_scenario": {
+                "Sans filtrage": {
+                    "criteres": {
+                        "critere_couverture": false,
+                        "critere_retention": true,
+                        "critere_ecart": true,
+                        "critere_stabilite": true,
+                        "critere_perimetre": true
+                    },
+                    "nombre_criteres_satisfaits": 4,
+                    "taux_satisfaction_pct": 80.0,
+                    "tous_criteres_satisfaits": false
+                },
+                "95 %": {
+                    "criteres": {
+                        "critere_couverture": true,
+                        "critere_retention": true,
+                        "critere_ecart": true,
+                        "critere_stabilite": true,
+                        "critere_perimetre": true
+                    },
+                    "nombre_criteres_satisfaits": 5,
+                    "taux_satisfaction_pct": 100.0,
+                    "tous_criteres_satisfaits": true
+                },
+                "98 %": {
+                    "criteres": {
+                        "critere_couverture": true,
+                        "critere_retention": false,
+                        "critere_ecart": false,
+                        "critere_stabilite": true,
+                        "critere_perimetre": true
+                    },
+                    "nombre_criteres_satisfaits": 3,
+                    "taux_satisfaction_pct": 60.0,
+                    "tous_criteres_satisfaits": false
+                },
+                "100 %": {
+                    "criteres": {
+                        "critere_couverture": true,
+                        "critere_retention": false,
+                        "critere_ecart": false,
+                        "critere_stabilite": true,
+                        "critere_perimetre": false
+                    },
+                    "nombre_criteres_satisfaits": 2,
+                    "taux_satisfaction_pct": 40.0,
+                    "tous_criteres_satisfaits": false
+                }
+            }
+        }
+    },
+    "decision_methodologique": {
+        "scenario_retenu": "95 %",
+        "seuil_couverture_retenu": 0.95,
+        "seuil_couverture_retenu_pct": 95.0,
+        "resultats_observes": {
+            "jours_reference": 387,
+            "jours_retenus": 385,
+            "jours_exclus": 2,
+            "taux_retention_pct": 99.48320413436691,
+            "ecart_max_moyenne_pct": 0.436067302800761,
+            "spearman_moyenne": 1.0,
+            "spearman_mediane": 1.0,
+            "periodes_disponibles": 5,
+            "saisons_completes_disponibles": 3,
+            "nombre_criteres_satisfaits": 5
+        }
+    },
+    "limites_methodologiques": [
+        "Présence de périodes saisonnières incomplètes.",
+        "Réduction du nombre de journées disponibles avec les seuils de couverture les plus stricts.",
+        "Réduction du nombre de périodes comparables avec le seuil de 100 %.",
+        "Une corrélation de Spearman parfaite sur un périmètre réduit ne garantit pas la stabilité du classement sur le périmètre complet."
+    ]
+}

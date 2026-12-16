@@ -1,0 +1,10 @@
+﻿indicateur,nombre_valeurs,ecart_absolu_maximal,conforme,statut
+Moyenne quotidienne,7,0.0,True,Validé
+Médiane quotidienne,7,0.0,True,Validé
+Indice base 100,7,0.0,True,Validé
+Écart-type,7,0.0,True,Validé
+Écart interquartile,7,0.0,True,Validé
+Coefficient de variation (%),7,0.0,True,Validé
+IQR relatif (%),7,0.0,True,Validé
+Part du trafic (%),7,0.0,True,Validé
+Écart calendaire (pts),7,0.0,True,Validé

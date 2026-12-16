@@ -1,0 +1,5 @@
+﻿source,nombre_lignes,nombre_journees,volume_total,journees_conformes,volume_conforme,statut
+Statistiques des profils journaliers,7,385,82780057.0,True,True,Validé
+Diagramme de Pareto,7,385,82780057.0,True,True,Validé
+Comparaison semaine / week-end,2,385,82780057.0,True,True,Validé
+Données sources de la heatmap,7,385,82780057.0,True,True,Validé

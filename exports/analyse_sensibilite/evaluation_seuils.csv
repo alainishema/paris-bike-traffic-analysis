@@ -1,0 +1,5 @@
+﻿scenario,jours_retenus,taux_retention_pct,jours_exclus,taux_exclusion_pct,periodes_disponibles,saisons_completes_disponibles,ecart_max_moyenne_pct,spearman_moyenne,spearman_mediane,perimetre_integral,seuil_couverture,critere_couverture,critere_retention,critere_ecart,critere_stabilite,critere_perimetre,nombre_criteres_valides,scenario_admissible
+Sans filtrage,387,100.0,0,0.0,5,3,0.0,0.9999999999999999,0.9999999999999999,True,0.0,False,True,True,True,True,4,False
+95 %,385,99.48320413436691,2,0.5167958656330853,5,3,0.436067302800761,0.9999999999999999,0.9999999999999999,True,0.95,True,True,True,True,True,5,True
+98 %,346,89.40568475452196,41,10.594315245478043,5,3,5.452760546353569,0.9999999999999999,0.9999999999999999,True,0.98,True,False,False,True,True,3,False
+100 %,147,37.98449612403101,240,62.01550387596899,3,2,9.246424055598725,1.0,1.0,False,1.0,True,False,False,True,False,2,False

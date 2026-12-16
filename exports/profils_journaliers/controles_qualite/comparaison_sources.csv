@@ -1,0 +1,12 @@
+﻿dataframe,nombre_lignes,dates_distinctes,dates_invalides,dates_dupliquees,couverture_min_pct,couverture_max_pct,journees_couverture_95,passages_manquants
+frequentation_quotidienne,393,393,0,0,0.0,100.0,385,6
+analyse_hebdomadaire,393,393,0,0,0.0,100.0,385,6
+analyse_mensuelle,393,393,0,0,0.0,100.0,385,6
+df_saisonnier,393,393,0,0,0.0,100.0,385,6
+df_sensibilite,387,387,0,0,93.45794392523365,100.0,385,0
+df_metier_reference,387,387,0,0,93.45794392523365,100.0,385,0
+df_metier_95,385,385,0,0,95.32710280373831,100.0,385,0
+df_temporel_metier,393,393,0,0,95.32710280373831,100.0,385,8
+df_tendances_metier,393,393,0,0,95.32710280373831,100.0,385,8
+df_hebdomadaire_metier,385,385,0,0,95.32710280373831,100.0,385,0
+df_semaine_weekend_metier,385,385,0,0,95.32710280373831,100.0,385,0

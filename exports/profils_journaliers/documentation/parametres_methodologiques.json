@@ -1,0 +1,441 @@
+{
+    "metadonnees": {
+        "nom_projet": "Analyse de la fréquentation cycliste à Paris",
+        "module": "Analyse des profils journaliers",
+        "auteur": "Alain ISHEMA",
+        "version_documentation": "1.0.0",
+        "notebook": "projet_velo_paris.ipynb",
+        "langue": "fr",
+        "unite_observation": "Journée",
+        "unite_mesure": "Passages cyclistes comptabilisés",
+        "objectif": "Analyser les différences de fréquentation, de dispersion, de régularité et de contribution au trafic selon les jours de la semaine."
+    },
+    "perimetre_analytique": {
+        "date_debut": "2025-10-20",
+        "date_fin": "2026-11-16",
+        "nombre_jours_calendaires": 393,
+        "nombre_jours_reference": 387,
+        "nombre_journees_retenues": 385,
+        "nombre_journees_exclues_du_perimetre_reference": 2,
+        "ecart_calendrier_reference": 6,
+        "origine_ecart_calendrier_reference": "À confirmer dans les étapes amont du notebook",
+        "taux_retention_reference_pct": 99.48320413436691,
+        "taux_retention_calendaire_pct": 97.96437659033079,
+        "volume_total": 82780057,
+        "moyenne_quotidienne": 215013.13506493508,
+        "mediane_quotidienne": 220717.0,
+        "dataframe_reference": "df_profils_journaliers_metier"
+    },
+    "couverture_donnees": {
+        "seuil_minimal_ratio": 0.95,
+        "seuil_minimal_pct": 95.0,
+        "operateur_selection": ">=",
+        "formule_couverture_pct": "100 * compteurs_valides / compteurs_attendus",
+        "couverture_min_observee_pct": 95.32710280373831,
+        "couverture_max_observee_pct": 100.0,
+        "couverture_moyenne_pct": 99.0945503095036,
+        "nombre_journees_retenues_sous_seuil": 0,
+        "colonnes_couverture": [
+            "compteurs_valides",
+            "compteurs_attendus",
+            "couverture_pct"
+        ]
+    },
+    "analyse_sensibilite": {
+        "scenarios_testes": [
+            "Sans filtrage",
+            "95 %",
+            "98 %",
+            "100 %"
+        ],
+        "seuils_scenarios_pct": {
+            "Sans filtrage": null,
+            "95 %": 95,
+            "98 %": 98,
+            "100 %": 100
+        },
+        "scenario_retenu": "95 %",
+        "criteres_decision": [
+            "critere_couverture",
+            "critere_retention",
+            "critere_ecart",
+            "critere_stabilite",
+            "critere_perimetre"
+        ],
+        "justification": "Compromis entre qualité de couverture, rétention des journées et stabilité des résultats analytiques.",
+        "taux_retention_pct": 99.48320413436691,
+        "dossier_resultats": "exports/analyse_sensibilite"
+    },
+    "conventions_calendaires": {
+        "ordre_jours": [
+            "Lundi",
+            "Mardi",
+            "Mercredi",
+            "Jeudi",
+            "Vendredi",
+            "Samedi",
+            "Dimanche"
+        ],
+        "ordre_types_jours": [
+            "Semaine",
+            "Week-end"
+        ],
+        "jours_semaine": [
+            "Lundi",
+            "Mardi",
+            "Mercredi",
+            "Jeudi",
+            "Vendredi"
+        ],
+        "jours_weekend": [
+            "Samedi",
+            "Dimanche"
+        ],
+        "jours_feries_distinction_specifique": false,
+        "ponderation": "Chaque journée retenue contribue aux statistiques",
+        "repartition_observee": [
+            {
+                "type_jour": "Semaine",
+                "nombre_journees": 277,
+                "volume_total": 64998313.0,
+                "moyenne_quotidienne": 234650.94945848375,
+                "part_journees_pct": 71.94805194805195,
+                "part_trafic_pct": 78.51928997826131
+            },
+            {
+                "type_jour": "Week-end",
+                "nombre_journees": 108,
+                "volume_total": 17781744.0,
+                "moyenne_quotidienne": 164645.77777777778,
+                "part_journees_pct": 28.05194805194805,
+                "part_trafic_pct": 21.480710021738687
+            }
+        ]
+    },
+    "indicateurs_statistiques": {
+        "nombre_journees": {
+            "definition": "Nombre de journées retenues dans une catégorie"
+        },
+        "volume_total": {
+            "formule": "Somme des passages quotidiens",
+            "unite": "Passages"
+        },
+        "moyenne_quotidienne": {
+            "formule": "Somme des passages / nombre de journées",
+            "unite": "Passages par jour"
+        },
+        "mediane_quotidienne": {
+            "definition": "Quantile à 50 % des passages quotidiens"
+        },
+        "minimum": {
+            "definition": "Plus faible volume quotidien observé"
+        },
+        "maximum": {
+            "definition": "Plus fort volume quotidien observé"
+        },
+        "variance": {
+            "definition": "Mesure de dispersion quadratique",
+            "formule": "Somme des écarts quadratiques / (n - 1)",
+            "ddof": 1
+        },
+        "ecart_type": {
+            "formule": "Racine carrée de la variance",
+            "ddof": 1,
+            "unite": "Passages"
+        },
+        "q1": {
+            "quantile": 0.25,
+            "interpolation": "linear"
+        },
+        "q3": {
+            "quantile": 0.75,
+            "interpolation": "linear"
+        },
+        "etendue": {
+            "formule": "Maximum - minimum"
+        },
+        "iqr": {
+            "formule": "Q3 - Q1",
+            "unite": "Passages"
+        },
+        "coefficient_variation_pct": {
+            "formule": "100 * ecart_type / moyenne_quotidienne",
+            "unite": "%"
+        },
+        "iqr_relatif_pct": {
+            "formule": "100 * IQR / mediane_quotidienne",
+            "unite": "%"
+        },
+        "indice_frequentation": {
+            "formule": "100 * moyenne_quotidienne_categorie / moyenne_quotidienne_globale",
+            "base": 100
+        },
+        "part_trafic_pct": {
+            "formule": "100 * volume_categorie / volume_total"
+        },
+        "poids_calendaire_pct": {
+            "formule": "100 * nombre_journees_categorie / nombre_journees_total"
+        },
+        "ecart_contribution_points": {
+            "formule": "part_trafic_pct - poids_calendaire_pct",
+            "unite": "Points de pourcentage"
+        }
+    },
+    "classements_contributions": {
+        "frequentation": {
+            "indicateur_principal": "moyenne_quotidienne",
+            "sens": "Décroissant"
+        },
+        "regularite": {
+            "indicateur_principal": "coefficient_variation_pct",
+            "sens": "Croissant"
+        },
+        "contribution_trafic": {
+            "indicateur_principal": "volume_total",
+            "sens": "Décroissant"
+        },
+        "seuil_frequentation_graphique": 215013.13506493508,
+        "seuil_variabilite_graphique_pct": 26.275738463297188
+    },
+    "analyse_pareto": {
+        "indicateur_classement": "volume_total",
+        "ordre_classement": "Décroissant",
+        "nombre_categories": 7,
+        "seuils_etudies_pct": [
+            50,
+            80
+        ],
+        "operateur_franchissement_seuil": ">",
+        "resultats_seuils": [
+            {
+                "seuil_pct": 50,
+                "nombre_categories": 4,
+                "part_categories_pct": 57.14285714285714,
+                "contribution_cumulee_pct": 63.750323341768166,
+                "statut": "Validé"
+            },
+            {
+                "seuil_pct": 80,
+                "nombre_categories": 6,
+                "part_categories_pct": 85.71428571428571,
+                "contribution_cumulee_pct": 90.1949137338719,
+                "statut": "Validé"
+            }
+        ],
+        "nombre_categories_top_20_pct": 2,
+        "contribution_top_20_pct": 32.720783219562165,
+        "principe_80_20_observe": false
+    },
+    "comparaison_semaine_weekend": {
+        "groupe_reference": "Semaine",
+        "groupe_compare": "Week-end",
+        "formule_ecart_absolu": "Valeur Week-end - Valeur Semaine",
+        "formule_ecart_relatif_pct": "100 * (Valeur Week-end - Valeur Semaine) / Valeur Semaine",
+        "resultats": [
+            {
+                "indicateur": "moyenne_quotidienne",
+                "Semaine": 234650.94945848375,
+                "Week-end": 164645.77777777778,
+                "ecart_absolu": -70005.17168070597,
+                "ecart_relatif_pct": -29.833747462885007
+            },
+            {
+                "indicateur": "mediane_quotidienne",
+                "Semaine": 237040.0,
+                "Week-end": 162634.0,
+                "ecart_absolu": -74406.0,
+                "ecart_relatif_pct": -31.389638879514003
+            },
+            {
+                "indicateur": "ecart_type",
+                "Semaine": 60472.7253459405,
+                "Week-end": 49191.852733856314,
+                "ecart_absolu": -11280.872612084182,
+                "ecart_relatif_pct": -18.654480259572857
+            },
+            {
+                "indicateur": "coefficient_variation_pct",
+                "Semaine": 25.771353359317985,
+                "Week-end": 29.87738489124847,
+                "ecart_absolu": 4.106031531930487,
+                "ecart_relatif_pct": 15.932541355830251
+            },
+            {
+                "indicateur": "iqr",
+                "Semaine": 74638.0,
+                "Week-end": 66008.0,
+                "ecart_absolu": -8630.0,
+                "ecart_relatif_pct": -11.562474878748091
+            },
+            {
+                "indicateur": "iqr_relatif_pct",
+                "Semaine": 31.4875126560918,
+                "Week-end": 40.58683916032318,
+                "ecart_absolu": 9.099326504231382,
+                "ecart_relatif_pct": 28.898206738698878
+            }
+        ]
+    },
+    "normalisation_visualisations": {
+        "heatmap": {
+            "methode": "Min-Max",
+            "axe_normalisation": "Par indicateur (ligne)",
+            "formule": "(x - minimum) / (maximum - minimum)",
+            "intervalle": [
+                0,
+                1
+            ],
+            "ordre_jours": [
+                "Lundi",
+                "Mardi",
+                "Mercredi",
+                "Jeudi",
+                "Vendredi",
+                "Samedi",
+                "Dimanche"
+            ],
+            "ordre_indicateurs": [
+                "Moyenne quotidienne",
+                "Médiane quotidienne",
+                "Indice base 100",
+                "Écart-type",
+                "Écart interquartile",
+                "Coefficient de variation (%)",
+                "IQR relatif (%)",
+                "Part du trafic (%)",
+                "Écart calendaire (pts)"
+            ],
+            "nombre_indicateurs": 9,
+            "nombre_categories": 7,
+            "nombre_lignes_constantes_observees": 0,
+            "interpretation": "Une valeur normalisée élevée traduit une position élevée pour un indicateur donné, sans jugement de performance."
+        },
+        "export_graphique": {
+            "nombre_figures": 9,
+            "formats": [
+                "PNG",
+                "SVG"
+            ],
+            "resolution_png_dpi": 300,
+            "tolerance_dpi": 0.1,
+            "nombre_fichiers": 18
+        }
+    },
+    "controles_qualite": {
+        "validation_analytique": {
+            "nombre_domaines_numeriques": 8,
+            "nombre_sources_perimetre": 4,
+            "nombre_comparaisons_numeriques": 72,
+            "nombre_valeurs_numeriques_controlees": 397,
+            "nombre_controles_perimetre": 8,
+            "nombre_controles_seuils": 2,
+            "nombre_controles_total": 82,
+            "nombre_controles_conformes": 82,
+            "nombre_controles_non_conformes": 0,
+            "taux_conformite_pct": 100.0,
+            "ecart_absolu_maximal": 5.329070518200751e-15,
+            "statut_global": "Validé"
+        },
+        "validation_export_controles": {
+            "categorie": "Contrôles qualité",
+            "format": "CSV",
+            "encodage": "UTF-8 BOM",
+            "separateur": ",",
+            "nombre_fichiers_planifies": 21,
+            "nombre_fichiers_exportes": 21,
+            "nombre_fichiers_valides": 21,
+            "nombre_fichiers_non_conformes": 0,
+            "nombre_lignes_exportees": 124,
+            "nombre_colonnes_exportees": 141,
+            "nombre_cellules_controlees": 790,
+            "nombre_valeurs_numeriques_controlees": 444,
+            "nombre_valeurs_manquantes": 2,
+            "nombre_doublons": 0,
+            "nombre_tables_vides": 3,
+            "nombre_index_conserves": 5,
+            "nombre_criteres_validation": 14,
+            "nombre_controles_techniques": 294,
+            "nombre_controles_techniques_conformes": 294,
+            "nombre_controles_techniques_non_conformes": 0,
+            "ecart_numerique_maximal": 0.0,
+            "taille_totale_octets": 9332,
+            "taille_totale_kio": 9.11328125,
+            "taux_conformite_pct": 100.0,
+            "validation_approfondie": "Conforme",
+            "statut": "Exporté et validé"
+        },
+        "distinction_controles": "Les contrôles analytiques vérifient la cohérence des résultats statistiques. Les contrôles techniques vérifient l'intégrité et la fidélité des fichiers.",
+        "empreinte_integrite": "SHA-256",
+        "validation_csv": "Relecture et comparaison aux DataFrames sources",
+        "portee_validation": "Conformité aux références et critères contrôlés, sans garantie d'absence de biais dans les données sources."
+    },
+    "parametres_exportation": {
+        "dossier_racine": "exports/profils_journaliers",
+        "csv": {
+            "encodage": "utf-8-sig",
+            "separateur": ",",
+            "index_automatique": false,
+            "index_metier": "Conservé comme colonne lorsque nécessaire",
+            "valeurs_manquantes": "Champs vides",
+            "tables_vides": "Conservation des en-têtes",
+            "arrondi_supplementaire": false
+        },
+        "json": {
+            "encodage": "utf-8",
+            "indentation": 4,
+            "ensure_ascii": false,
+            "allow_nan": false
+        },
+        "markdown": {
+            "encodage": "utf-8"
+        },
+        "nombre_fichiers_planifies": 58,
+        "repartition_fichiers": [
+            {
+                "categorie": "Données analytiques",
+                "format": "CSV",
+                "nombre_fichiers": 1
+            },
+            {
+                "categorie": "Statistiques descriptives",
+                "format": "CSV",
+                "nombre_fichiers": 16
+            },
+            {
+                "categorie": "Visualisations",
+                "format": "PNG / SVG",
+                "nombre_fichiers": 18
+            },
+            {
+                "categorie": "Contrôles qualité",
+                "format": "CSV",
+                "nombre_fichiers": 21
+            },
+            {
+                "categorie": "Documentation",
+                "format": "JSON / MD",
+                "nombre_fichiers": 2
+            }
+        ]
+    },
+    "environnement_technique": {
+        "python": "3.12.7",
+        "pandas": "2.2.2",
+        "numpy": "1.26.4",
+        "matplotlib": "3.9.2",
+        "seaborn": "0.13.2",
+        "systeme_exploitation": "Darwin",
+        "architecture": "arm64"
+    },
+    "limites_methodologiques": [
+        "Les passages comptabilisés ne représentent pas un nombre de cyclistes uniques.",
+        "Le filtrage selon la couverture améliore la qualité du périmètre mais peut introduire un biais de sélection.",
+        "Les jours fériés ne sont pas distingués des autres jours de leur catégorie calendaire.",
+        "Les différences de fréquentation observées ne constituent pas une démonstration causale.",
+        "Les volumes cumulés dépendent notamment du nombre de journées par catégorie.",
+        "Les valeurs normalisées de la heatmap ne sont pas directement comparables entre indicateurs de nature différente.",
+        "La couverture des compteurs ne garantit pas à elle seule l'exhaustivité des déplacements cyclistes à Paris.",
+        "Le format CSV ne conserve pas nativement les types pandas ni la distinction entre certaines chaînes vides et valeurs manquantes.",
+        "L'origine exacte des six journées d'écart entre le calendrier et le périmètre de référence doit être confirmée."
+    ]
+}

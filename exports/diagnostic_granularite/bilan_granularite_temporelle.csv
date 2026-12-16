@@ -1,0 +1,15 @@
+﻿indicateur,valeur
+Fichier source initial,data/velo_journalier_tableau.csv
+Nombre d'observations,41179
+Nombre de variables,8
+Nombre de compteurs distincts,107
+Nombre de journées distinctes,387
+Nombre de dates invalides,0
+Nombre d'horodatages distincts,387
+Nombre d'heures distinctes,1
+Horodatages à minuit (%),100.0
+Nombre de couples compteur / journée,41179
+Maximum d'observations par compteur / jour,1
+Couples avec plusieurs observations,0
+Granularité temporelle,Journalière
+Faisabilité de l'analyse horaire,Non réalisable avec la source actuelle

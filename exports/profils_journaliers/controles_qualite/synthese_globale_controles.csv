@@ -1,0 +1,4 @@
+﻿categorie,nombre_controles,controles_conformes,nombre_valeurs_numeriques,controles_non_conformes,taux_conformite_pct,statut
+Comparaisons numériques,72,72,397,0,100.0,Validé
+Périmètre analytique,8,8,,0,100.0,Validé
+Seuils de concentration,2,2,,0,100.0,Validé

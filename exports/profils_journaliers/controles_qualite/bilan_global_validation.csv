@@ -1,0 +1,9 @@
+﻿cellule,domaine,nombre_comparaisons,comparaisons_conformes,comparaisons_non_conformes,nombre_valeurs_controlees,taux_conformite_pct,ecart_absolu_maximal,statut
+53,Tendances centrales,12,12,0,64,100.0,0.0,Validé
+54,Indicateurs de dispersion,15,15,0,75,100.0,0.0,Validé
+55,Indices et contributions,11,11,0,62,100.0,0.0,Validé
+56,Diagramme de Pareto,6,6,0,42,100.0,0.0,Validé
+57,Comparaison semaine / week-end,6,6,0,24,100.0,0.0,Validé
+57,Cohérence semaine / week-end et heatmap,4,4,0,4,100.0,5.329070518200751e-15,Validé
+58,Heatmap - Matrice brute,9,9,0,63,100.0,0.0,Validé
+58,Heatmap - Matrice normalisée,9,9,0,63,100.0,0.0,Validé

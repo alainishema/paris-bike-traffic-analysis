@@ -1,0 +1,7 @@
+﻿indicateur,nombre_valeurs,ecart_absolu_maximal,conforme,statut
+moyenne_quotidienne,4,0.0,True,Validé
+mediane_quotidienne,4,0.0,True,Validé
+ecart_type,4,0.0,True,Validé
+coefficient_variation_pct,4,0.0,True,Validé
+iqr,4,0.0,True,Validé
+iqr_relatif_pct,4,0.0,True,Validé

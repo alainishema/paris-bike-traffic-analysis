@@ -1,0 +1,7 @@
+﻿indicateur,nombre_valeurs,ecart_absolu_maximal,conforme,statut
+nombre_journees,7,0.0,True,Validé
+volume_total,7,0.0,True,Validé
+part_trafic_pct,7,0.0,True,Validé
+rang_contribution,7,0.0,True,Validé
+part_cumulee_pct,7,0.0,True,Validé
+volume_cumule,7,0.0,True,Validé

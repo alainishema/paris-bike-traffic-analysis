@@ -1,0 +1,12 @@
+﻿source,indicateur,origine_indicateur,nombre_valeurs,ecart_absolu_maximal,conforme,statut
+Statistiques journalières,indice_frequentation,Recalculé,7,0.0,True,Validé
+Statistiques journalières,part_trafic_pct,Recalculé,7,0.0,True,Validé
+Statistiques journalières,poids_calendaire_pct,Recalculé,7,0.0,True,Validé
+Statistiques journalières,ecart_calendaire_pts,Recalculé,7,0.0,True,Validé
+Diagramme de Pareto,part_trafic_pct,Direct,7,0.0,True,Validé
+Heatmap de synthèse,indice_frequentation,Direct,7,0.0,True,Validé
+Heatmap de synthèse,part_trafic_pct,Direct,7,0.0,True,Validé
+Heatmap de synthèse,ecart_calendaire_pts,Direct,7,0.0,True,Validé
+Semaine / week-end,part_trafic_pct,Direct,2,0.0,True,Validé
+Semaine / week-end,poids_calendaire_pct,Direct,2,0.0,True,Validé
+Semaine / week-end,ecart_calendaire_pts,Direct,2,0.0,True,Validé

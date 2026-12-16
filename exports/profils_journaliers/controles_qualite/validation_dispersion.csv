@@ -1,0 +1,16 @@
+﻿source,indicateur,nombre_valeurs,ecart_absolu_maximal,conforme,statut
+Statistiques des profils journaliers,ecart_type,7,0.0,True,Validé
+Statistiques des profils journaliers,q1,7,0.0,True,Validé
+Statistiques des profils journaliers,q3,7,0.0,True,Validé
+Statistiques des profils journaliers,iqr,7,0.0,True,Validé
+Statistiques des profils journaliers,coefficient_variation_pct,7,0.0,True,Validé
+Données sources de la heatmap,ecart_type,7,0.0,True,Validé
+Données sources de la heatmap,iqr,7,0.0,True,Validé
+Données sources de la heatmap,coefficient_variation_pct,7,0.0,True,Validé
+Données sources de la heatmap,iqr_relatif_pct,7,0.0,True,Validé
+Synthèse semaine / week-end,ecart_type,2,0.0,True,Validé
+Synthèse semaine / week-end,q1,2,0.0,True,Validé
+Synthèse semaine / week-end,q3,2,0.0,True,Validé
+Synthèse semaine / week-end,iqr,2,0.0,True,Validé
+Synthèse semaine / week-end,coefficient_variation_pct,2,0.0,True,Validé
+Synthèse semaine / week-end,iqr_relatif_pct,2,0.0,True,Validé

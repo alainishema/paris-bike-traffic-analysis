@@ -1,0 +1,5 @@
+﻿scenario,seuil_couverture,jours_retenus,jours_exclus,taux_retention_pct
+Sans filtrage,,387,0,100.0
+95 %,95.0,385,2,99.48320413436691
+98 %,98.0,346,41,89.40568475452196
+100 %,100.0,147,240,37.98449612403101

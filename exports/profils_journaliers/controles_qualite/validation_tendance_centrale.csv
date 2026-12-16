@@ -1,0 +1,13 @@
+﻿source,indicateur,nombre_valeurs,ecart_absolu_maximal,conforme,statut
+Statistiques des profils journaliers,nombre_journees,7,0.0,True,Validé
+Statistiques des profils journaliers,volume_total,7,0.0,True,Validé
+Statistiques des profils journaliers,moyenne_quotidienne,7,0.0,True,Validé
+Statistiques des profils journaliers,mediane_quotidienne,7,0.0,True,Validé
+Données sources de la heatmap,nombre_journees,7,0.0,True,Validé
+Données sources de la heatmap,volume_total,7,0.0,True,Validé
+Données sources de la heatmap,moyenne_quotidienne,7,0.0,True,Validé
+Données sources de la heatmap,mediane_quotidienne,7,0.0,True,Validé
+Synthèse semaine / week-end,nombre_journees,2,0.0,True,Validé
+Synthèse semaine / week-end,volume_total,2,0.0,True,Validé
+Synthèse semaine / week-end,moyenne_quotidienne,2,0.0,True,Validé
+Synthèse semaine / week-end,mediane_quotidienne,2,0.0,True,Validé
